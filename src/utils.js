@@ -136,3 +136,130 @@ export function playerMovement(scene, player, cursor, playerSpeed, multiplier = 
         scene.nextFootstepTime = 0;
     }
 }
+
+export function updateInteractableReveal(
+    scene,
+    player,
+    revealKey,
+    groups
+) {
+    const displayNames = {
+        PC: 'Computer (PC)',
+        portfolioRM: 'Portfolio Room',
+        academic: 'Academic',
+        JRPGMap: 'JRPG (In Development)',
+        undevelop: 'JRPG (In Development)',
+        JRPG_hint: 'JRPG Info'
+    };
+  
+    if (!scene.interactableRevealLabels) {
+        scene.interactableRevealLabels = new Map();
+    }
+
+    const labels = scene.interactableRevealLabels;
+
+    if (!player?.body || !revealKey) {
+        labels.forEach(label => label.setVisible(false));
+        return;
+    }
+
+    const revealHeld = revealKey.isDown && !scene.inDialogue;
+
+    const activeObjects = new Set();
+
+    for (const group of groups || []) {
+        if (!group) continue;
+
+        const objects = group.getChildren();
+
+        for (const obj of objects) {
+            if (!obj.active || !obj.body) continue;
+
+            activeObjects.add(obj);
+
+            const type = obj.getData('type');
+
+            const hiddenTypes = [
+                'PC_Hint',
+                'academic_hint',
+                'JRPG_hint',
+                'spawnPT',
+                'portfolioRM',
+                'undevelop'
+            ];
+
+            if (hiddenTypes.includes(type)) {
+                continue;
+            }
+
+            const name = displayNames[type] ??
+                String(type ?? 'Interactable').replace(/_/g, ' ');
+
+            const body = obj.body;
+
+            const left = body.x;
+            const top = body.y;
+            const width = body.width;
+            const height = body.height;
+
+
+            const centerX = left + width / 2;
+            const centerY = top + height / 2;
+
+            let label = labels.get(obj);
+
+            if (!label) {
+                label = scene.add.text(
+                    centerX,
+                    centerY,
+                    name,
+                    {
+                        fontFamily: 'Arial',
+                        fontSize: '15px',
+                        color: '#ffffff',
+                        backgroundColor: '#202938',
+                        padding: {
+                            x: 3,
+                            y: 2
+                        },
+                        align: 'center',
+                        wordWrap: {
+                            width: Math.max(1, width - 6)
+                        }
+                    }
+                );
+
+                label.setOrigin(0.5, 0.5);
+                label.setDepth(2000);
+
+                labels.set(obj, label);
+            }
+
+            label.setPosition(centerX, centerY);
+
+            const availableWidth = Math.max(1, width - 6);
+            const availableHeight = Math.max(1, height - 6);
+
+            const scaleX = availableWidth / Math.max(label.width, 1);
+            const scaleY = availableHeight / Math.max(label.height, 1);
+
+            const fitScale = Math.min(1, scaleX, scaleY);
+
+            label.setScale(fitScale);
+
+            label.setVisible(
+                revealHeld &&
+                width > 6 &&
+                height > 6
+            );
+        }
+    }
+
+    // Clean up removed objects
+    labels.forEach((label, obj) => {
+        if (!activeObjects.has(obj)) {
+            label.destroy();
+            labels.delete(obj);
+        }
+    });
+}

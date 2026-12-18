@@ -1,5 +1,10 @@
 import Phaser from 'phaser'; 
-import { displayDialogue, displayHint, playerMovement } from './utils.js';
+import {
+    displayDialogue,
+    displayHint,
+    playerMovement,
+    updateInteractableReveal
+} from './utils.js';
 import GameScene from './main.js';
 
 const now = new Date();
@@ -238,6 +243,11 @@ class portfolioRM extends Phaser.Scene {
         else{
             document.body.style.backgroundColor = "#070058ff";
         }
+        this.revealKey = this.input.keyboard.addKey(
+            Phaser.Input.Keyboard.KeyCodes.E
+        );
+
+        this.interactableRevealLabels = new Map();
 
     }
 
@@ -260,6 +270,18 @@ class portfolioRM extends Phaser.Scene {
             this.isHintVisible = false;
             this.currentHintObject = null;
         }
+
+        updateInteractableReveal(
+            this,
+            this.player,
+            this.revealKey,
+            [
+                this.academic,
+                this.undeveloped,
+                this.spawnRM,
+                this.interactables
+            ]
+        );
     }
 
     onAcademicCollision() {

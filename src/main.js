@@ -1,6 +1,11 @@
 import Phaser from 'phaser';
 import './style.css'; 
-import { displayDialogue, displayHint, playerMovement } from './utils.js';
+import {
+    displayDialogue,
+    displayHint,
+    playerMovement,
+    updateInteractableReveal
+} from './utils.js';
 import portfolioRM from './portfolioRM.js';
 
 const now = new Date();
@@ -249,7 +254,11 @@ class GameScene extends Phaser.Scene {
       document.body.style.backgroundColor = "#070058ff";
     }
 
-    
+    this.revealKey = this.input.keyboard.addKey(
+        Phaser.Input.Keyboard.KeyCodes.E
+    );
+
+    this.interactableRevealLabels = new Map();
     
  
     
@@ -273,6 +282,17 @@ class GameScene extends Phaser.Scene {
         this.currentHintObject = null;
       }
     }
+
+    updateInteractableReveal(
+        this,
+        this.player,
+        this.revealKey,
+        [
+            this.pcGroup,
+            this.portfolioRM,
+            this.interactables
+        ]
+    );
   }
 
   onPCCollision() {
