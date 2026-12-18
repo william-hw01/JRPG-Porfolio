@@ -1,7 +1,8 @@
 {
     "intro": ["Welcome to my portfolio!", 
     "Feel free to explore and learn more about my work.",
-    "Press W/A/S/D to move UP/LEFT/DOWN/RIGHT."],
+    "Press W/A/S/D to move UP/LEFT/DOWN/RIGHT.",
+    "Press E to see interactable objects."],
     "PC": ["This is my <a href='https://github.com/william-hw01?tab=repositories' target='_blank'>github</a>",
     "I save all my code here, you can also find the source code of this game here."],
     "inDevelopment": ["This section is still under development, plz give me some time to finish it."],
