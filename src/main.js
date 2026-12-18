@@ -38,10 +38,16 @@ class GameScene extends Phaser.Scene {
     this.load.json('dialogue', 'character/player/dialogue.json');
     this.load.image('spreadsheet', 'spreadsheet64x64.png');
     this.load.tilemapTiledJSON('spawnMap', 'map/spawnPT/spawnPT64.json');
-    
+
+    //music or sound
+    this.load.audio('home', 'bgm/home(edited).wav');
+    this.load.audio('footStep', 'bgm/footStep.wav');
+    this.load.audio('keyboard', 'bgm/keyboard.wav');
   }
 
   create() {
+
+
     //debug purpose
     //this.scene.start('portfolioRM');
     //this.physics.world.createDebugGraphic();
@@ -65,6 +71,8 @@ class GameScene extends Phaser.Scene {
     if(Pstatus.intro) {
       spawnX = size.width / 2;
       spawnY = size.height / 2;
+      this.music = this.sound.add('home', { loop: true, volume: 0.08 });
+      this.music.play();
     } else {
       const spawnPoint = spawnPTObj.find(obj => obj.name === 'spawnPT');
       spawnX = spawnPoint ? spawnPoint.x * 0.75 - 125 : size.width / 2;
@@ -100,6 +108,7 @@ class GameScene extends Phaser.Scene {
 
       }
     });
+
 
     this.inDialogue = Pstatus.intro;
     this.cursor = this.input.keyboard.createCursorKeys();
@@ -240,9 +249,15 @@ class GameScene extends Phaser.Scene {
       document.body.style.backgroundColor = "#070058ff";
     }
 
+    
+    
+ 
+    
+
   }
 
   update() { 
+    
     const Pstatus = this.registry.get('playerStatus');
 
     if (!this.inDialogue) {
@@ -261,6 +276,7 @@ class GameScene extends Phaser.Scene {
   }
 
   onPCCollision() {
+    this.sound.play('keyboard', { volume: 0.6 });
     if (this.pcCooldown || this.inDialogue) return;
     this.pcCooldown = true;
     this.inDialogue = true;

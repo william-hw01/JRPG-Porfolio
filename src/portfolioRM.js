@@ -31,6 +31,9 @@ class portfolioRM extends Phaser.Scene {
         this.load.json('dialogue', 'character/player/dialogue.json');
         this.load.image('spreadsheet', 'spreadsheet64x64.png');
         this.load.tilemapTiledJSON('portfolioRM', 'map/portfolioRM/portfolioRM.json');
+        
+        //music or sound
+        this.load.audio('footStep', 'bgm/footStep.wav');
     }
 
     create() {
